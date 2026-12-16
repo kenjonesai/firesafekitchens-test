@@ -503,6 +503,8 @@ a.info-item:hover .info-ico{transform:rotate(-8deg) scale(1.06)}
 .contact-list a:hover{text-decoration:underline;text-underline-offset:4px}
 .audit-form{padding:clamp(24px,4vw,48px)}
 .audit-form .h3{margin-bottom:var(--space-2)}
+.ghl-form{margin-block:var(--space-6) var(--space-3);background:#fff;border-radius:var(--radius-md);overflow:hidden;color-scheme:light}
+.ghl-form iframe{display:block;width:100%;height:1080px;border:0}
 .form-grid{display:grid;gap:var(--space-4) var(--space-6);grid-template-columns:1fr;margin-top:var(--space-6)}
 @media (min-width:640px){.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2{grid-column:span 2}}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -546,13 +548,13 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .footer-towns li{color:var(--on-charcoal-soft);break-inside:avoid;margin-bottom:var(--space-2)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-6);margin-top:var(--space-12);padding-top:var(--space-6);border-top:1px solid var(--charcoal-line);font-size:14px;line-height:21px}
 
-/* WhatsApp: floating chat button. Sits under the sticky nav (z 55) so the open mobile menu covers it. */
-.wa-float{position:fixed;right:max(var(--space-4),env(safe-area-inset-right,0px));bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 2px 4px rgba(18,140,74,.2),0 12px 28px -8px rgba(18,140,74,.45);transition:transform .2s var(--ease-spring)}
+/* WhatsApp: floating chat button, bottom left; the live chat widget has the bottom right. Sits under the sticky nav (z 55) so the open mobile menu covers it. */
+.wa-float{position:fixed;left:max(var(--space-4),env(safe-area-inset-left,0px));bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));z-index:50;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 2px 4px rgba(18,140,74,.2),0 12px 28px -8px rgba(18,140,74,.45);transition:transform .2s var(--ease-spring)}
 .wa-float svg{width:30px;height:30px;fill:currentColor}
 .wa-float:hover{transform:scale(1.08)}
 .wa-float:active{transform:scale(.94)}
 .wa-float:focus-visible{outline-offset:3px}
-@media (min-width:1001px){.wa-float{right:var(--space-6);bottom:var(--space-6)}}
+@media (min-width:1001px){.wa-float{left:var(--space-6);bottom:var(--space-6)}}
 @media print{.wa-float{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
@@ -1141,63 +1143,10 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
         <div id="form-body">
           <h3 class="h3">Book your free audit</h3>
           <p class="muted">Tell us about your kitchen and we'll call you to arrange a visit.</p>
-          <form id="audit-form" novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="f-name">Your name</label>
-                <input class="input" id="f-name" data-name="name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="f-venue">Venue name</label>
-                <input class="input" id="f-venue" data-name="venue name" name="venue" type="text" autocomplete="organization" required>
-              </div>
-              <div class="field">
-                <label for="f-town">Town or postcode</label>
-                <input class="input" id="f-town" data-name="town or postcode" name="town" type="text" autocomplete="postal-code" required>
-              </div>
-              <div class="field">
-                <label for="f-type">Kitchen type</label>
-                <select class="input" id="f-type" data-name="kitchen type" name="kitchen_type" required>
-                  <option value="">Choose one</option>
-                  <option>Pub or inn</option>
-                  <option>Restaurant or café</option>
-                  <option>Hotel, B&amp;B or guest house</option>
-                  <option>Holiday park</option>
-                  <option>Takeaway or fish &amp; chip shop</option>
-                  <option>School or college</option>
-                  <option>Care home</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-phone">Phone</label>
-                <input class="input" id="f-phone" data-name="phone number" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-              </div>
-              <div class="field">
-                <label for="f-email">Email</label>
-                <input class="input" id="f-email" data-name="email address" name="email" type="email" autocomplete="email" required>
-              </div>
-              <div class="field span-2">
-                <label for="f-photos">Photos of your canopy <span class="opt">(optional)</span></label>
-                <input class="input file" id="f-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="f-photos-hint">
-                <span class="hint" id="f-photos-hint">Two or three phone photos of the canopy and filters help us quote.</span>
-              </div>
-              <div class="field span-2">
-                <label for="f-notes">Anything else? <span class="opt">(optional)</span></label>
-                <textarea class="input" id="f-notes" name="notes" rows="3" placeholder="Cooking hours, when it was last cleaned, access"></textarea>
-              </div>
-            </div>
-            <div class="form-submit">
-              <button class="btn btn--primary btn--block" type="submit">Book a free extraction audit<svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
-              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-              <p class="hint">We only use your details to arrange your audit.</p>
-            </div>
-          </form>
-        </div>
-        <div class="form-done" id="form-done" hidden>
-          <svg class="ic"><use href="#i-circle-check"/></svg>
-          <h3 class="h3" tabindex="-1" id="form-done-title">Request received</h3>
-          <p>We'll call you to arrange your free extraction audit. If it's urgent, ring <span class="tnum">07719 999163</span>.</p>
+          <div class="ghl-form">
+            <iframe src="https://link.quaysideai.uk/widget/form/KYBmLpO5UTseP8RzhPVx" id="inline-KYBmLpO5UTseP8RzhPVx" title="Book a free extraction audit" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="FireSafe Free Audit Request" data-height="1060" data-layout-iframe-id="inline-KYBmLpO5UTseP8RzhPVx" data-form-id="KYBmLpO5UTseP8RzhPVx"></iframe>
+          </div>
+          <p class="hint">Form not loading? Call or WhatsApp <a href="tel:+447719999163">07719 999163</a>. We only use your details to arrange your audit.</p>
         </div>
       </div>
     </div>
@@ -1255,9 +1204,6 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 
 <script>
 (function(){
-  /* Set this to your form service endpoint (e.g. Formspree, Basin, Netlify) before going live. */
-  var FORM_ENDPOINT = "";
-  var PHONE = "07719 999163";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
@@ -1396,44 +1342,10 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
-
-  // Audit form
-  var form = document.getElementById('audit-form');
-  var status = document.getElementById('form-status');
-  function say(msg){ status.textContent = msg; status.hidden = false; }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    form.classList.add('was-validated');
-    form.querySelectorAll('.input').forEach(function(el){ el.setAttribute('aria-invalid', String(!el.checkValidity())); });
-    if (!form.checkValidity()){
-      var bad = form.querySelector('.input:invalid');
-      var what = bad ? bad.getAttribute('data-name') : 'details';
-      say((bad && bad.validity.valueMissing ? 'Please add your ' : 'Please check your ') + what + ' so we can get back to you.');
-      if (bad) bad.focus();
-      return;
-    }
-    if (!FORM_ENDPOINT){
-      say('This form isn’t connected yet. Please call ' + PHONE + ' to book your free audit.');
-      return;
-    }
-    var submit = form.querySelector('button[type=submit]');
-    var label = submit.innerHTML;
-    submit.disabled = true;
-    submit.textContent = 'Sending…';
-    fetch(FORM_ENDPOINT, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); })
-      .then(function(){
-        document.getElementById('form-body').hidden = true;
-        document.getElementById('form-done').hidden = false;
-        document.getElementById('form-done-title').focus();
-      })
-      .catch(function(){
-        submit.disabled = false;
-        submit.innerHTML = label;
-        say('Your request didn’t send. Check your connection and try again, or call ' + PHONE + '.');
-      });
-  });
 })();
 </script>
+<!-- GoHighLevel: audit form resizing, then the live chat widget (bottom right) -->
+<script src="https://link.quaysideai.uk/js/form_embed.js" defer></script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b229c3ab7382b3c10d777e9"></script>
 </body>
 </html>
