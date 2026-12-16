@@ -1389,20 +1389,21 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
     if (found) return run(found);
     if (tries > 0) setTimeout(function(){ later(test, run, tries - 1); }, 100);
   }
-  function option(kind){
-    var root = shadow(), hit = null;
-    if (root) [].forEach.call(root.querySelectorAll('.chat-selection-button'), function(b){
-      if ((kind === 'talk' ? /voice/i : /live/i).test(b.textContent)) hit = b;
-    });
-    return hit;
+  function all(sel, node){   // looks inside the widget's nested parts too
+    var hits = [].slice.call(node.querySelectorAll(sel));
+    [].forEach.call(node.querySelectorAll('*'), function(el){ if (el.shadowRoot) hits = hits.concat(all(sel, el.shadowRoot)); });
+    return hits;
   }
-  // Checks every 200ms until the right screen is showing, because the widget ignores clicks while it loads.
+  function option(kind){
+    return all('.chat-selection-button', shadow()).filter(function(b){ return (kind === 'talk' ? /voice/i : /live/i).test(b.textContent); })[0];
+  }
+  // Checks until the right screen is showing, because the widget takes a moment to load the first time.
   function goTo(kind, tries){
     var root = shadow(), opt = option(kind);
-    var voice = root.querySelector('.lc_text-widget--voice-chat-container');
-    var back = root.querySelector('.lc_text-widget--back-button');
-    if (!opt && back && (kind === 'talk') === !!voice) return;                                    // there
-    if (!opt && voice && !root.querySelector('.lc_text-widget--voice-initial-screen')) return;    // don't cut off a call
+    var back = all('.lc_text-widget--back-button', root)[0];
+    var voice = all('.lc_text-widget--voice-chat-container', root)[0];
+    if (!opt && back && (kind === 'talk') === !!voice) return;                               // there
+    if (!opt && voice && !all('.lc_text-widget--voice-initial-screen', root)[0]) return;     // don't cut off a call
     if (opt) opt.click(); else if (back) back.click();
     if (tries > 0) setTimeout(function(){ goTo(kind, tries - 1); }, 200);
   }
@@ -1423,7 +1424,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
     function sync(){
       var open = w.getAttribute('data-active') === 'true';
       bar.classList.toggle('is-away', open);
-      if (!open && lastAsk){ lastAsk.focus({ preventScroll:true }); lastAsk = null; }
+      if (!open && lastAsk){ var f = lastAsk; lastAsk = null; setTimeout(function(){ f.focus({ preventScroll:true }); }, 300); }
     }
     new MutationObserver(sync).observe(w, { attributes:true, attributeFilter:['data-active'] });
     sync();
