@@ -239,7 +239,7 @@ a.info-item:hover .info-ico{transform:rotate(-8deg) scale(1.06)}
 }
 @keyframes slidein{from{opacity:0;transform:translate3d(-12%,0,0)}}
 @keyframes rise{from{opacity:0;transform:translate3d(0,28px,0)}}
-.hero-inner{padding-block:clamp(88px,11vw,150px) clamp(88px,10vw,136px)}
+.hero-inner{padding-block:clamp(64px,5.2vw,76px) clamp(88px,10vw,136px)}
 .hero-copy{max-width:760px;display:flex;flex-direction:column;align-items:flex-start}
 @media (prefers-reduced-motion:no-preference){
   .hero-copy > *{animation:rise .9s var(--ease-out) both;animation-delay:calc(var(--i,0) * 110ms + 200ms)}
@@ -548,6 +548,45 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .footer-towns li{color:var(--on-charcoal-soft);break-inside:avoid;margin-bottom:var(--space-2)}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2) var(--space-6);margin-top:var(--space-12);padding-top:var(--space-6);border-top:1px solid var(--charcoal-line);font-size:14px;line-height:21px}
 
+
+/* Assistant bar: fixed to the bottom of every screen, opens the GoHighLevel chat or voice agent.
+   Sits under the sticky nav (z 55). Colours are fixed so it stands out in light and dark mode. */
+:root{--ask-h:104px}
+.ask-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#c2410c;color:#fff;border-top:3px solid #fff;box-shadow:0 -10px 32px rgba(0,0,0,.38);padding-bottom:env(safe-area-inset-bottom,0px);animation:ask-in .5s var(--ease-out) .4s both;transition:transform .25s var(--ease-out),visibility .25s}
+.ask-bar.is-away{transform:translateY(130%);visibility:hidden}
+@keyframes ask-in{from{transform:translateY(130%)}}
+.ask-bar-in{display:flex;align-items:center;gap:var(--space-6);height:calc(var(--ask-h) - 3px);max-width:1240px;margin-inline:auto;padding-inline:var(--space-6)}
+.ask-face{position:relative;flex:none;width:112px;height:112px;margin-top:-36px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.ask-face img{display:block;width:100%;height:100%;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ask-face::after{content:"";position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#22c55e;border:3px solid #fff}
+.ask-text{flex:1;min-width:0}
+.ask-text strong{display:block;font-family:var(--font-display);font-weight:700;font-size:30px;line-height:32px;text-transform:uppercase;letter-spacing:.01em}
+.ask-text > span{display:block;margin-top:2px;font-size:17px;line-height:24px}
+.ask-actions{display:flex;flex:none;gap:var(--space-3)}
+.ask-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:var(--radius-md);font-family:var(--font-sans);font-weight:700;font-size:18px;line-height:22px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s var(--ease-spring),background-color .2s}
+.ask-btn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-btn--type{background:#fff;color:#9a3412}
+.ask-btn--type:hover{background:#fdebe2}
+.ask-btn--talk{background:#1b2126;color:#fff}
+.ask-btn--talk:hover{background:#35414a}
+.ask-btn:active{transform:scale(.97)}
+.ask-bar :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.footer{padding-bottom:calc(var(--ask-h) + var(--space-8) + env(safe-area-inset-bottom,0px))}
+@media (max-width:1023px){.ask-text strong{font-size:26px;line-height:28px}.ask-text > span{font-size:16px;line-height:22px}.ask-more{display:none}.ask-btn{padding:0 18px;font-size:17px}.ask-face{width:96px;height:96px}}
+@media (max-width:767px){
+  :root{--ask-h:128px}
+  .ask-bar-in{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:10px 12px;padding-inline:var(--space-4)}
+  .ask-face{width:76px;height:76px;margin-top:-34px}
+  .ask-face img{border-width:3px}
+  .ask-face::after{right:3px;bottom:3px;width:16px;height:16px}
+  .ask-text strong{font-size:clamp(20px,6.4vw,26px);line-height:1.08}
+  .ask-text > span{margin-top:1px;font-size:15px;line-height:20px}
+  .ask-actions{grid-column:1/-1;gap:10px}
+  .ask-btn{flex:1;min-height:48px;padding:0 10px}
+}
+@media (max-width:359px){:root{--ask-h:112px}.ask-text > span{display:none}.ask-face{width:60px;height:60px;margin-top:-26px}}
+@media (max-height:460px){:root{--ask-h:64px}.ask-bar-in{display:flex;padding-inline:var(--space-4)}.ask-face{width:48px;height:48px;margin-top:0}.ask-face::after{display:none}.ask-text > span{display:none}.ask-text strong{font-size:18px;line-height:20px}.ask-btn{flex:none;min-height:44px}}
+@media print{.ask-bar{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 </style>
@@ -1190,6 +1229,18 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
   </div>
 </footer>
 
+<!-- Assistant bar. Without the chat script the buttons still go to the audit form and the phone. -->
+<aside class="ask-bar" id="ask-bar" aria-label="Ask the FireSafe AI assistant">
+  <div class="ask-bar-in">
+    <button class="ask-face" type="button" data-ask="type" aria-label="Open the FireSafe AI assistant"><img src="assets/photos/firesafe-assistant.jpg" alt="" width="112" height="112"></button>
+    <p class="ask-text"><strong>Got a question? Ask here</strong><span>Our AI assistant is here day or night<span class="ask-more"> and can book your free audit</span>.</span></p>
+    <div class="ask-actions">
+      <a class="ask-btn ask-btn--type" href="#audit" data-ask="type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12Z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></svg><span>Type<span class="ask-more"> a question</span></span></a>
+      <a class="ask-btn ask-btn--talk" href="tel:+447719999163" data-ask="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Talk to us</a>
+    </div>
+  </div>
+</aside>
+
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1326,6 +1377,57 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
     }, { rootMargin:'-45% 0px -50% 0px' });
     Object.keys(map).forEach(function(id){ spy.observe(document.getElementById(id)); });
   }
+
+  // Assistant bar: opens the GoHighLevel widget on the typing or talking screen.
+  // The widget has no setting for this, so it picks the option by its label. If the labels
+  // ever change, the visitor simply sees the widget's own "type or talk" choice.
+  var bar = document.getElementById('ask-bar'), lastAsk = null;
+  function chat(){ return window.leadConnector && window.leadConnector.chatWidget; }
+  function shadow(){ var w = document.querySelector('chat-widget'); return w && w.shadowRoot; }
+  function later(test, run, tries){
+    var found = test();
+    if (found) return run(found);
+    if (tries > 0) setTimeout(function(){ later(test, run, tries - 1); }, 100);
+  }
+  function option(kind){
+    var root = shadow(), hit = null;
+    if (root) [].forEach.call(root.querySelectorAll('.chat-selection-button'), function(b){
+      if ((kind === 'talk' ? /voice/i : /live/i).test(b.textContent)) hit = b;
+    });
+    return hit;
+  }
+  function goTo(kind){
+    var root = shadow(), voice = root && root.querySelector('.lc_text-widget--voice-chat-container');
+    var back = root && root.querySelector('.lc_text-widget--back-button');
+    if (option(kind)) return option(kind).click();
+    if (!back || (kind === 'talk') === !!voice) return;                                  // already there
+    if (voice && !root.querySelector('.lc_text-widget--voice-initial-screen')) return;   // don't cut off a call
+    back.click();
+    later(function(){ return option(kind); }, function(b){ b.click(); }, 20);
+  }
+  function isReady(){ return chat() && shadow() && shadow().getElementById('lc_text-widget'); }
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('[data-ask]');
+    if (!t) return;
+    if (!isReady()){ if (t.tagName === 'BUTTON') location.hash = 'audit'; return; }
+    e.preventDefault();
+    lastAsk = t;
+    chat().openWidget();
+    later(function(){ var r = shadow(); return r.querySelector('.chat-selection-button, .lc_text-widget--back-button'); },
+          function(){ goTo(t.getAttribute('data-ask')); }, 40);
+  });
+  later(isReady, function(){
+    var w = document.querySelector('chat-widget'), st = document.createElement('style');
+    st.textContent = '#lc_text-widget--btn,.lc_text-widget_prompt,.lc_text-widget--prompt{display:none!important}';
+    w.shadowRoot.appendChild(st);
+    function sync(){
+      var open = w.getAttribute('data-active') === 'true';
+      bar.classList.toggle('is-away', open);
+      if (!open && lastAsk){ lastAsk.focus({ preventScroll:true }); lastAsk = null; }
+    }
+    new MutationObserver(sync).observe(w, { attributes:true, attributeFilter:['data-active'] });
+    sync();
+  }, 300);
 
   // Footer year
   var y = document.getElementById('year');
