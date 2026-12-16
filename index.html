@@ -1396,14 +1396,15 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
     });
     return hit;
   }
-  function goTo(kind){
-    var root = shadow(), voice = root && root.querySelector('.lc_text-widget--voice-chat-container');
-    var back = root && root.querySelector('.lc_text-widget--back-button');
-    if (option(kind)) return option(kind).click();
-    if (!back || (kind === 'talk') === !!voice) return;                                  // already there
-    if (voice && !root.querySelector('.lc_text-widget--voice-initial-screen')) return;   // don't cut off a call
-    back.click();
-    later(function(){ return option(kind); }, function(b){ b.click(); }, 20);
+  // Checks every 200ms until the right screen is showing, because the widget ignores clicks while it loads.
+  function goTo(kind, tries){
+    var root = shadow(), opt = option(kind);
+    var voice = root.querySelector('.lc_text-widget--voice-chat-container');
+    var back = root.querySelector('.lc_text-widget--back-button');
+    if (!opt && back && (kind === 'talk') === !!voice) return;                                    // there
+    if (!opt && voice && !root.querySelector('.lc_text-widget--voice-initial-screen')) return;    // don't cut off a call
+    if (opt) opt.click(); else if (back) back.click();
+    if (tries > 0) setTimeout(function(){ goTo(kind, tries - 1); }, 200);
   }
   function isReady(){ return chat() && shadow() && shadow().getElementById('lc_text-widget'); }
   bar.addEventListener('click', function(e){
@@ -1413,12 +1414,11 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
     e.preventDefault();
     lastAsk = t;
     chat().openWidget();
-    later(function(){ var r = shadow(); return r.querySelector('.chat-selection-button, .lc_text-widget--back-button'); },
-          function(){ goTo(t.getAttribute('data-ask')); }, 40);
+    setTimeout(function(){ goTo(t.getAttribute('data-ask'), 25); }, 150);
   });
   later(isReady, function(){
     var w = document.querySelector('chat-widget'), st = document.createElement('style');
-    st.textContent = '#lc_text-widget--btn,.lc_text-widget_prompt,.lc_text-widget--prompt{display:none!important}';
+    st.textContent = '#lc_text-widget--btn,.lc_text-widget_prompt,.lc_text-widget--prompt{display:none!important}@media (min-width:600px){#lc_text-widget--box.active{transform:translateY(70px)}}';
     w.shadowRoot.appendChild(st);
     function sync(){
       var open = w.getAttribute('data-active') === 'true';
